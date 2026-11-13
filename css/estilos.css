@@ -1,92 +1,110 @@
-body {
-  font-family: Times New Roman, serif;
-  color: #1f2937;
-  line-height: 1.5;
-  margin: 0;
+@layer base, components, utilities;
+
+@layer base {
+  body {
+    font-family: Times New Roman, serif;
+    color: #1f2937;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  header {
+    background-color: #dbeafe;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  header a {
+    color: inherit;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0.75rem 0;
+  }
+
+  nav a {
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+
+  section :where(h2, h3, p) {
+    margin-block: 0.5em;
+  }
 }
 
-header {
-  background-color: #dbeafe;
-  padding: 1rem;
-  text-align: center;
+@layer components {
+  .card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    color: unset;
+  }
+
+  .card h3 {
+    margin: initial;
+  }
+
+  h2 + .card {
+    border-top: 2px solid #2563eb;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .badge:empty {
+    display: none;
+  }
+
+  article:has(.badge:not(:empty)) {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #93c5fd;
+  }
+
+  button[aria-label] {
+    font: revert;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background-color: #ffffff;
+    cursor: pointer;
+  }
 }
 
-main {
-  padding: 1rem;
-}
+@layer utilities {
+  nav a[aria-current="page"] {
+    color: #2563eb;
+    font-weight: 700;
+  }
 
-nav ul {
-  list-style: none;
-  display: flex;
-  justify-content: space-around;
-  margin: 0;
-  padding: 0.75rem 0;
-}
+  nav a:not([aria-current="page"]) {
+    color: #64748b;
+  }
 
-nav a {
-  color: #1d4ed8;
-  text-decoration: none;
-}
+  nav a:hover {
+    color: #1e293b;
+  }
 
-nav a[aria-current="page"] {
-  color: #2563eb;
-  font-weight: 700;
-}
-
-nav a:not([aria-current="page"]) {
-  color: #64748b;
-}
-
-nav a:hover {
-  color: #1e293b;
-}
-
-nav a:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-  border-radius: 0.25rem;
-}
-
-.card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
-  padding: 1rem;
-  margin-bottom: 1rem;
-}
-
-h2 + .card {
-  border-top: 2px solid #2563eb;
-}
-
-section :where(h2, h3, p) {
-  margin-block: 0.5em;
-}
-
-.badge {
-  display: inline-block;
-  background-color: #dbeafe;
-  color: #1e3a8a;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  margin-bottom: 0.75rem;
-}
-
-.badge:empty {
-  display: none;
-}
-
-article:has(.badge:not(:empty)) {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 1px #93c5fd;
-}
-
-button[aria-label] {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 999px;
-  background-color: #ffffff;
-  cursor: pointer;
+  nav a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
 }
