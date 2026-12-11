@@ -1,65 +1,77 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Trastienda · Mi cesta</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Plus+Jakarta+Sans:wght@700&display=swap">
-  <link rel="stylesheet" href="css/estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cesta · Trastienda</title>
+    <!-- Preconexión DNS y TLS anticipada con los servidores de fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Carga de la hoja de estilos con display=swap -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header>
-    <h1>Mi cesta · 2 artículos</h1>
-  </header>
+    <main class="cesta">
+        <h1>Mi cesta <span class="contador">· 2 artículos</span></h1>
+        
+        <section aria-label="Artículos de la cesta">
+            <article class="item">
+                <div class="portada" role="img" aria-label="Portada de La paciente silenciosa"></div>
+                <div class="item-info">
+                    <h2>La paciente silenciosa</h2>
+                    <p>Alex Michaelides · Tapa dura</p>
+                    <div class="qty">
+                        <button type="button" aria-label="Quitar uno">−</button>
+                        <span aria-label="Cantidad">1</span>
+                        <button type="button" aria-label="Añadir uno">+</button>
+                    </div>
+                </div>
+                <p class="precio">19,90 €</p>
+            </article>
 
-  <main>
-    <article>
-      <img src="img/LaPacienteSilenciosa.webp" alt="Portada de La paciente silenciosa" width="300" height="450">
-      <h2>La paciente silenciosa</h2>
-      <p>Alex Michaelides · Tapa dura</p>
-      <div>
-        <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>
-        <span>1</span>
-        <button type="button" aria-label="Añadir un ejemplar de La paciente silenciosa">+</button>
-      </div>
-      <p>19,90 €</p>
-    </article>
+            <article class="item">
+                <div class="portada" role="img" aria-label="Portada de El silencio de la ciudad blanca"></div>
+                <div class="item-info">
+                    <h2>El silencio de la ciudad blanca</h2>
+                    <p>Eva García Sáenz de Urturi · Ebook</p>
+                    <div class="qty">
+                        <button type="button" aria-label="Quitar uno">−</button>
+                        <span aria-label="Cantidad">1</span>
+                        <button type="button" aria-label="Añadir uno">+</button>
+                    </div>
+                </div>
+                <p class="precio">9,99 €</p>
+            </article>
+        </section>
 
-    <article>
-      <img src="img/ElSilencioDeLaCiudadBlanca.webp" alt="Portada de El silencio de la ciudad blanca" width="300" height="450">
-      <h2>El silencio de la ciudad blanca</h2>
-      <p>Eva García Sáenz de Urturi · Ebook</p>
-      <div>
-        <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">−</button>
-        <span>1</span>
-        <button type="button" aria-label="Añadir un ejemplar de El silencio de la ciudad blanca">+</button>
-      </div>
-      <p>9,99 €</p>
-    </article>
+        <section class="resumen" aria-label="Resumen del pedido">
+            <dl>
+                <div>
+                    <dt>Subtotal</dt>
+                    <dd>29,89 €</dd>
+                </div>
+                <div>
+                    <dt>Envío</dt>
+                    <dd>Gratis</dd>
+                </div>
+                <div class="total">
+                    <dt>Total</dt>
+                    <dd>29,89 €</dd>
+                </div>
+            </dl>
+            <button type="button" class="tramitar">Tramitar pedido</button>
+        </section>
+    </main>
 
-    <section aria-labelledby="resumen">
-      <h2 id="resumen">Resumen</h2>
-      <dl>
-        <dt>Subtotal</dt>
-        <dd>29,89 €</dd>
-        <dt>Envío</dt>
-        <dd>Gratis</dd>
-        <dt>Total</dt>
-        <dd>29,89 €</dd>
-      </dl>
-      <button type="button">Tramitar pedido</button>
-    </section>
-  </main>
-
-  <nav aria-label="Secciones de la app">
-    <ul>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="explorar.html">Explorar</a></li>
-      <li><a href="carrito.html" aria-current="page">Cesta</a></li>
-      <li><a href="perfil.html">Perfil</a></li>
-    </ul>
-  </nav>
+    <nav aria-label="Secciones de la app">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="explorar.html">Explorar</a></li>
+            <li><a href="carrito.html" aria-current="page">Cesta</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+    </nav>
 </body>
 </html>
